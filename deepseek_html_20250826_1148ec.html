@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Pearl Billiards Club | Abu Dhabi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        :root {
+            --neon-red: #ff003c;
+            --neon-pink: #ff2a6d;
+            --neon-blue: #05d9e8;
+            --dark-bg: #0a0a10;
+            --darker-bg: #050508;
+            --text-color: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo 2', sans-serif;
+        }
+        
+        body {
+            background: var(--darker-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 300;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Neon Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(10, 10, 16, 0.9), rgba(10, 10, 16, 0.9)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 0, 60, 0.03) 2px, rgba(255, 0, 60, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 0, 60, 0.03) 2px, rgba(255, 0, 60, 0.03) 4px);
+            z-index: -2;
+            pointer-events: none;
+        }
+        
+        /* Animated Neon Lines */
+        .neon-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .line {
+            position: absolute;
+            background: var(--neon-red);
+            box-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red);
+            opacity: 0.1;
+            animation: lineFloat 20s infinite linear;
+        }
+        
+        @keyframes lineFloat {
+            0% { transform: translateY(100vh) rotate(45deg); }
+            100% { transform: translateY(-100px) rotate(45deg); }
+        }
+        
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(5, 5, 8, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 0, 60, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--neon-red), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px rgba(5, 217, 232, 0.4);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-red);
+            box-shadow: 0 0 8px var(--neon-red);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--neon-red);
+            text-shadow: 0 0 10px var(--neon-red);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--neon-red), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(45deg, var(--neon-red), var(--neon-pink));
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(255, 0, 60, 0.5);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.5s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(255, 0, 60, 0.7);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+            color: var(--neon-red);
+            margin-left: 20px;
+        }
+        
+        .btn-outline:hover {
+            background: var(--neon-red);
+            color: white;
+        }
+        
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--neon-red);
+            opacity: 0.5;
+            filter: blur(30px);
+            z-index: 1;
+        }
+        
+        .float-1 {
+            width: 300px;
+            height: 300px;
+            top: 20%;
+            right: 10%;
+            background: var(--neon-red);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .float-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 20%;
+            left: 10%;
+            background: var(--neon-blue);
+            animation: float 12s infinite ease-in-out reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-20px, 20px) rotate(5deg); }
+            50% { transform: translate(10px, 30px) rotate(-5deg); }
+            75% { transform: translate(20px, -10px) rotate(3deg); }
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--neon-red);
+            box-shadow: 0 0 15px var(--neon-red);
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* About Section */
+        .about {
+            position: relative;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(45deg, var(--dark-bg), var(--darker-bg));
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(255, 0, 60, 0.1);
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--neon-red), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--neon-red);
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.3);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+        
+        /* Features Section */
+        .features {
+            background: var(--dark-bg);
+            position: relative;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(5, 5, 8, 0.5);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 15px;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--neon-red), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.5;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: var(--neon-red);
+            text-shadow: 0 0 15px var(--neon-red);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            position: relative;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            padding: 40px;
+            background: rgba(5, 5, 8, 0.5);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--neon-red);
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.3);
+        }
+        
+        .contact-details {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details li i {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 0, 60, 0.1);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: var(--neon-red);
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+        }
+        
+        .social-container {
+            margin-top: 40px;
+        }
+        
+        .social-container h4 {
+            margin-bottom: 20px;
+            color: var(--neon-blue);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 0, 60, 0.1);
+            color: var(--neon-red);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            font-size: 1.2rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--neon-red);
+            color: white;
+            box-shadow: 0 0 15px var(--neon-red);
+            transform: translateY(-3px);
+        }
+        
+        .map-container {
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(5, 5, 8, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+        }
+        
+        .map-placeholder {
+            height: 100%;
+            background: linear-gradient(45deg, var(--dark-bg), var(--darker-bg));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            color: var(--neon-red);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px var(--neon-red);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-column h3 {
+            color: var(--neon-red);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.3);
+        }
+        
+        .footer-column p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a i {
+            color: var(--neon-red);
+            text-shadow: 0 0 5px var(--neon-red);
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--neon-red);
+            text-shadow: 0 0 5px rgba(255, 0, 60, 0.5);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 0, 60, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .btn {
+                padding: 14px 30px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="grid-bg"></div>
+    <div class="neon-lines" id="neonLines"></div>
+    <div class="floating-element float-1"></div>
+    <div class="floating-element float-2"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">BLACK<span>PEARL</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#membership">Membership</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>BLACK PEARL<br>BILLIARDS CLUB</h1>
+            <p>Where Hamdan Street's vibrant pulse meets the sleek, competitive spirit of the game. Experience billiards, gaming, and entertainment like never before.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn">RESERVE A TABLE</a>
+                <a href="#membership" class="btn btn-outline">MEMBERSHIP INFO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>THE EXPERIENCE</h2>
+                <p>Where technology meets tradition in a symphony of light and skill</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <i class="fas fa-circle-notch fa-spin" style="font-size: 80px; color: var(--neon-red); text-shadow: 0 0 20px var(--neon-red);"></i>
+                </div>
+                <div class="about-text">
+                    <h3>Abu Dhabi's Premier Billiards Destination</h3>
+                    <p>Welcome to Black Pearl Billiards Hall, where Hamdan Street's vibrant pulse meets the sleek, competitive spirit of the game. This isn't just a place to play billiards; it's a dynamic social hub designed for those who crave both challenge and chill.</p>
+                    <p>Step into a world of precision and focus. The main floor features an impressive lineup of top-tier billiard tables, each maintained to perfection. With a cool, low-lit ambiance and a constant buzz of friendly competition, it's the perfect arena to master your game or just enjoy a casual match with friends.</p>
+                    <p>Beyond the green felt, the club expands into an entertainment paradise with gaming options, PlayStation screens, and a dedicated karaoke room. We also offer private party rooms for exclusive gatherings and celebrations.</p>
+                    <a href="#features" class="btn">EXPLORE AMENITIES</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>AMENITIES</h2>
+                <p>Premium facilities for the ultimate entertainment experience</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-vector-square"></i>
+                    </div>
+                    <h3>Professional Billiards</h3>
+                    <p>High-quality billiard tables and equipment for both casual play and competitive tournaments</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming Zone</h3>
+                    <p>Arcade games and dedicated PlayStation screens for digital gaming enthusiasts</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Karaoke Room</h3>
+                    <p>Private karaoke room for entertainment and unleashing your inner rockstar</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Private Events</h3>
+                    <p>Dedicated rooms for private parties and birthday celebrations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Great Vibes</h3>
+                    <p>A vibrant and social atmosphere suitable for various events and gatherings</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cocktail"></i>
+                    </div>
+                    <h3>Full Service</h3>
+                    <p>Refreshments and services to enhance your gaming experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>CONTACT US</h2>
+                <p>Get in touch to reserve a table or plan your event</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Visit Us</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>201, City Centre Building, Hamdan Street, Abu Dhabi</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+971-54-587-9135</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+971-56-435-2321</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Open Daily: 10:00 AM - 2:00 AM</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-container">
+                        <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/blackpearlauh?igsh=Z210ZzJwdXQ3ajdv&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@blackpearlauh?_t=ZS-8zBYopWusie&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://youtube.com/@blackpearlauh?si=fShK8A8awN2OSll-" target="_blank"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.facebook.com/share/19mkv3EEWZ/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Location Map</h3>
+                        <p>We're located at City Centre Building on Hamdan Street in the heart of Abu Dhabi</p>
+                        <p>Easy to find with ample parking available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="membership">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Black Pearl Billiards</h3>
+                    <p>Where Hamdan Street's vibrant pulse meets the sleek, competitive spirit of the game. The ultimate destination for billiards, gaming, and unforgettable moments.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Amenities</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Membership</h3>
+                    <p>We offer both membership and prepaid card options. Contact us for detailed pricing and benefits tailored to your playing preferences.</p>
+                    <a href="#contact" class="btn" style="padding: 12px 25px; margin-top: 15px;">INQUIRE NOW</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Black Pearl Billiards Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated neon lines
+        function createNeonLines() {
+            const container = document.getElementById('neonLines');
+            for (let i = 0; i < 20; i++) {
+                const line = document.createElement('div');
+                line.classList.add('line');
+                
+                // Random properties
+                const width = Math.floor(Math.random() * 4) + 1;
+                const height = Math.floor(Math.random() * 300) + 100;
+                const left = Math.floor(Math.random() * 100);
+                const animationDelay = Math.random() * 20;
+                const duration = Math.floor(Math.random() * 30) + 10;
+                
+                line.style.width = `${width}px`;
+                line.style.height = `${height}px`;
+                line.style.left = `${left}%`;
+                line.style.animationDelay = `-${animationDelay}s`;
+                line.style.animationDuration = `${duration}s`;
+                
+                // Random color
+                const colors = ['ff003c', 'ff2a6d', '05d9e8'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                line.style.background = `#${randomColor}`;
+                line.style.boxShadow = `0 0 10px #${randomColor}, 0 0 20px #${randomColor}`;
+                
+                container.appendChild(line);
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createNeonLines();
+            
+            // Add scroll animation to elements
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.feature-card, .about-image, .about-text');
+                
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    
+                    // If element is in viewport
+                    if(position.top < window.innerHeight - 100) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Set initial state for animation
+            const elementsToAnimate = document.querySelectorAll('.feature-card, .about-image, .about-text');
+            elementsToAnimate.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(50px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+            // Trigger once on load
+            animateOnScroll();
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
